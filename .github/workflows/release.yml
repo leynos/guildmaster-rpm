@@ -31,8 +31,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends shellcheck shfmt
           pipx install 'tmt==1.78.0'
-          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
-          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Install the YAML lint tools
+        uses: leynos/shared-actions/.github/actions/install-yaml-lint@56b5ee0bdce16f04c9dab3a401be5a5fdedacd11 # shared-actions install-yaml-lint
 
       - name: Install Nixie and Merman CLI
         uses: leynos/shared-actions/.github/actions/install-nixie@ab489303d8b0f0175bd334335b696ca48e0e7586 # shared-actions install-nixie
