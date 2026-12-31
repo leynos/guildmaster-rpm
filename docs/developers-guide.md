@@ -1067,13 +1067,13 @@ ______________________________________________________________________
 ## 14. Quality gates
 
 `make lint` runs, in order: `lint-shell`, `lint-python`, `typecheck`,
-`lint-fmf`, `lint-workflows`, `lint-docs`, `lint-spec`. CI runs `make lint-ci`
-instead: the same list with `lint-mermaid` in place of `lint-docs`, because CI
-lints Markdown prose with the pinned `markdownlint-cli2-action` in
-`markdownlint.yml` and does not install `markdownlint-cli2` on the runner. The
-estate's standard gate names are also provided: `make check-fmt` (`shfmt`,
-`ruff format --check` and `mdtablefix --check`), `make typecheck` and
-`make markdownlint`.
+`lint-fmf`, `lint-workflows`, `lint-docs`, `lint-spec`, `yamllint`. CI runs
+`make lint-ci` instead: the same list with `lint-mermaid` in place of
+`lint-docs`, because CI lints Markdown prose with the pinned
+`markdownlint-cli2-action` in `markdownlint.yml` and does not install
+`markdownlint-cli2` on the runner. The estate's standard gate names are also
+provided: `make check-fmt` (`shfmt`, `ruff format --check` and
+`mdtablefix --check`), `make typecheck` and `make markdownlint`.
 
 _Table 6: lint sub-targets and the tools they require._
 
@@ -1083,6 +1083,7 @@ _Table 6: lint sub-targets and the tools they require._
 | `lint-python`    | `uvx ruff check`, `uvx ruff format --check`   | Runs over `scripts/tests` and `tests/cuse/accounting`, then `make interrogate` (pinned Interrogate 1.7.0, 100 per cent docstring coverage).   |
 | `typecheck`      | `uvx ty check`                                | Type-checks the same Python sources.                                                                                                          |
 | `lint-fmf`       | `tmt lint --failed-only --enforce-check C001` | Needs `distro`, `guest_cpus` and `guest_memory_mib` context, since `plans/cuse.fmf` substitutes them; the `Makefile` supplies example values. |
+| `yamllint`       | `yamllint --strict` (1.38.0)                  | Lints every tracked YAML file.                                                                                                                |
 | `lint-workflows` | `actionlint`                                  | Lints `.github/workflows/`.                                                                                                                   |
 | `lint-docs`      | `markdownlint-cli2`, `nixie`                  | Markdown style over every `.md` file outside `.build` and `dist`, then `lint-mermaid`.                                                        |
 | `lint-mermaid`   | `nixie`                                       | Validates Mermaid diagrams; only required, and only run, when a document contains one.                                                        |

@@ -122,9 +122,9 @@ SHELL_SOURCES := $(wildcard scripts/*.sh scripts/tests/*.sh scripts/tests/stubs/
 	tests/lib/*.sh tests/*/*/test.sh .github/actions/*/*.sh)
 PYTHON_SOURCES := scripts/tests tests/cuse/accounting
 
-lint: lint-shell lint-python typecheck lint-fmf lint-workflows lint-docs lint-spec
+lint: lint-shell lint-python typecheck lint-fmf lint-workflows lint-docs lint-spec yamllint
 
-lint-ci: lint-shell lint-python typecheck lint-fmf lint-workflows lint-mermaid lint-spec
+lint-ci: lint-shell lint-python typecheck lint-fmf lint-workflows lint-mermaid lint-spec yamllint
 
 # Estate-standard gate names.
 check-fmt:
@@ -223,3 +223,12 @@ clean:
 fmt: ## Format Markdown sources
 	$(MDTABLEFIX) --in-place $(MDTABLEFIX_SELECT) $(MDTABLEFIX_RULES)
 	$(MDLINT) --fix "**/*.md"
+
+YAMLLINT ?= yamllint
+
+# yamllint reads `.yamllint.yml`, which extends `.yamllint-estate.yml`, and
+# resolves that path against the working directory, so it runs from the root.
+.PHONY: yamllint
+yamllint:
+	git ls-files --cached -- '*.yml' '*.yaml' >/dev/null
+	git ls-files -z '*.yml' '*.yaml' | xargs -0 -r $(YAMLLINT) --strict --
